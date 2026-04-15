@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today's Goal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loading-overlay" class="loading-overlay" aria-hidden="true">
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+  </div>
+
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Daily goals and notes</p>
+      <h1>Today's Goal</h1>
+      <p class="intro">Write your goals, save journal entries, or use the assistant and voice tools to add information faster.</p>
+    </section>
+
+    <section class="top-dashboard" aria-labelledby="dashboard-heading">
+      <div class="dashboard-title">
+        <p class="eyebrow">Dashboard</p>
+        <h2 id="dashboard-heading">Your Journal Overview</h2>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Total Entries</span>
+          <strong id="total-stat">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Favorites</span>
+          <strong id="favorite-stat">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Showing</span>
+          <strong id="visible-stat">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Top Mood</span>
+          <strong id="mood-stat">None</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="journal-panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">New Entry</h2>
+
+      <form id="journal-form">
+        <input type="hidden" id="entry-id">
+
+        <label for="title">Title</label>
+        <input
+          type="text"
+          id="title"
+          placeholder="Example: A calm morning"
+          required
+        >
+
+        <label for="content">Journal Content</label>
+        <textarea
+          id="content"
+          rows="7"
+          placeholder="Write your journal entry here..."
+          required
+        ></textarea>
+        <p id="writing-status" class="writing-status" aria-live="polite">Ready to write</p>
+
+        <div class="field-grid">
+          <div>
+            <label for="entry-date-time">Date & Time</label>
+            <input type="datetime-local" id="entry-date-time" required>
+          </div>
+
+          <div>
+            <label for="mood">Mood</label>
+            <select id="mood">
+              <option value="Happy">Happy</option>
+              <option value="Calm">Calm</option>
+              <option value="Grateful">Grateful</option>
+              <option value="Focused">Focused</option>
+              <option value="Tired">Tired</option>
+              <option value="Sad">Sad</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="checkbox-label" for="favorite">
+          <input type="checkbox" id="favorite">
+          Mark as favorite
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="save-button">Save Entry</button>
+          <button type="button" id="dictate-content-button" class="secondary-button">Speak Content</button>
+          <button type="button" id="cancel-button" class="secondary-button hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="assistant-panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Goal Assistant</h2>
+      <p class="helper-text">Try: "title: Morning plan", "content: Drink water and study", "save entry", or "clear form".</p>
+
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+      <form id="chat-form" class="chat-form">
+        <label for="chat-input">Instruction</label>
+        <div class="chat-row">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Tell the assistant what to do..."
+          >
+          <button type="submit">Send</button>
+          <button type="button" id="voice-chat-button" class="secondary-button">Voice Chat</button>
+        </div>
+      </form>
+
+      <p id="voice-status" class="voice-status">Voice works best in Chrome or Edge.</p>
+    </section>
+
+    <section class="entries-section" aria-labelledby="entries-heading">
+      <div class="entries-header">
+        <div>
+          <p class="eyebrow">Entries</p>
+          <h2 id="entries-heading">All Journal Entries</h2>
+        </div>
+        <span id="entry-count">0 entries</span>
+      </div>
+
+      <div class="dashboard-tools">
+        <label for="search-input">Search Entries</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search by title or content..."
+        >
+
+        <div class="filter-grid">
+          <div>
+            <label for="mood-filter">Mood Filter</label>
+            <select id="mood-filter">
+              <option value="all">All moods</option>
+              <option value="Happy">Happy</option>
+              <option value="Calm">Calm</option>
+              <option value="Grateful">Grateful</option>
+              <option value="Focused">Focused</option>
+              <option value="Tired">Tired</option>
+              <option value="Sad">Sad</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="favorite-filter">Favorite Filter</label>
+            <select id="favorite-filter">
+              <option value="all">All entries</option>
+              <option value="favorites">Favorites only</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="entries-list" class="entries-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
